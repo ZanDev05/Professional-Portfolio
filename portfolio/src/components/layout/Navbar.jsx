@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Menu, Moon, Rocket, Sun } from "lucide-react";
-
+import { Download, Menu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/ui/Logo";
 import {
   Sheet,
   SheetClose,
@@ -24,28 +24,26 @@ const links = [
 const RESUME_URL = "/resume/Zandro_Francis_Delgado_Resume.pdf";
 
 // ---- Warp transition settings ----
-const TRANSITION_MS = 2200; // total length of the warp animation
-const SWITCH_AT = 0.58; // fraction of the animation where the theme flips (peak flash)
+const TRANSITION_MS = 2200;
+const SWITCH_AT = 0.58;
 const SWITCH_MS = Math.round(TRANSITION_MS * SWITCH_AT);
-const STAR_COUNT = 420; // streaks on screen during the warp
+const STAR_COUNT = 420;
 
-const DARK_STAR_COLORS = ["#edeafb", "#c4b8ff", "#8b7cf6"];
-const LIGHT_STAR_COLORS = ["#5b4bdb", "#8b7cf6", "#2e2a4f"];
+// Neutral colors (no indigo/violet in the theme itself)
+const DARK_STAR_COLORS = ["#edeafb", "#9c97c4", "#ffffff"];
+const LIGHT_STAR_COLORS = ["#1c1b2e", "#2e2a4f", "#12121c"];
 
-// Dark/light mode: toggles the "dark" class on <html> and remembers the choice.
-// Also drives the warp-speed animation when switching.
-// Clicks made while a warp is playing are remembered (not dropped), and one
-// follow-up switch plays when the current warp ends.
 function useTheme() {
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "dark";
     return localStorage.getItem("theme") ?? "dark";
   });
-  const [transition, setTransition] = useState(null); // null | "to-light" | "to-dark"
+  const [transition, setTransition] = useState(null);
 
-  const themeRef = useRef(theme); // always the latest theme, safe to read in timers
-  const busy = useRef(false); // true while a warp is playing
-  const queued = useRef(false); // odd number of clicks happened mid-warp
+  const themeRef = useRef(theme);
+  const busy = useRef(false);
+  const queued = useRef(false);
+  const idRef = useRef(0);
   const timers = useRef([]);
 
   useEffect(() => {
@@ -54,10 +52,14 @@ function useTheme() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  // Clear pending timers if the component unmounts mid-animation
   useEffect(() => {
     const pending = timers.current;
-    return () => pending.forEach(clearTimeout);
+    return () => {
+      pending.forEach(clearTimeout);
+      pending.length = 0;
+      busy.current = false;
+      queued.current = false;
+    };
   }, []);
 
   const startSwitch = () => {
@@ -66,7 +68,6 @@ function useTheme() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    // Skip the animation for people who prefer reduced motion
     if (reduceMotion) {
       themeRef.current = next;
       setTheme(next);
@@ -74,16 +75,18 @@ function useTheme() {
     }
 
     busy.current = true;
-    setTransition(next === "light" ? "to-light" : "to-dark");
+    idRef.current += 1;
+    setTransition({
+      type: next === "light" ? "to-light" : "to-dark",
+      id: idRef.current,
+    });
 
     timers.current.push(
-      // Flip the theme while the screen is covered by the flash
       setTimeout(() => {
         themeRef.current = next;
         setTheme(next);
       }, SWITCH_MS),
 
-      // Warp finished: if clicks were made meanwhile, play the follow-up switch
       setTimeout(() => {
         busy.current = false;
         setTransition(null);
@@ -97,7 +100,6 @@ function useTheme() {
 
   const toggleTheme = () => {
     if (busy.current) {
-      // Remember the click. Two extra clicks cancel each other out.
       queued.current = !queued.current;
       return;
     }
@@ -107,17 +109,16 @@ function useTheme() {
   return { theme, toggleTheme, transition };
 }
 
-// Full-screen canvas: stars stretch into streaks and fly out from the center
-// (warp speed), a flash hides the theme swap, then the speed drops again.
 function WarpTransition({ type }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    if (!type) return;
-
     const toLight = type === "to-light";
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
     let w = 0;
     let h = 0;
     let raf = 0;
@@ -133,7 +134,6 @@ function WarpTransition({ type }) {
     resize();
     window.addEventListener("resize", resize);
 
-    // A star lives in 3D: x/y spread around the center, z is distance (1 = far, 0 = at us)
     const spawn = (z) => ({
       x: (Math.random() * 2 - 1) * 1.3,
       y: (Math.random() * 2 - 1) * 1.3,
@@ -144,44 +144,43 @@ function WarpTransition({ type }) {
       spawn(0.05 + Math.random() * 0.95),
     );
 
-    const start = performance.now();
-    let last = start;
+    let start = null;
+    let last = null;
 
     const frame = (now) => {
-      const p = Math.min((now - start) / TRANSITION_MS, 1);
-      const dt = Math.min((now - last) / 1000, 0.05);
+      if (start === null) {
+        start = now;
+        last = now;
+      }
+
+      const p = Math.min(Math.max((now - start) / TRANSITION_MS, 0), 1);
+      const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
       last = now;
 
-      // Speed ramps up to warp, then slows down after the flash
       const speed =
         p < SWITCH_AT
           ? Math.pow(p / SWITCH_AT, 2.4)
           : Math.pow(Math.max(0, 1 - (p - SWITCH_AT) / (1 - SWITCH_AT)), 1.6);
 
-      // Whole effect fades in at the start and out at the end
       const fade =
         p < 0.15 ? p / 0.15 : p > 0.7 ? Math.max(0, 1 - (p - 0.7) / 0.3) : 1;
 
-      // Bright flash right when the theme flips
       const flash = Math.exp(-Math.pow((p - SWITCH_AT) / 0.05, 2));
 
-      // After the flip into light mode, the "space" becomes mist-colored
       const lightScene = toLight && p >= SWITCH_AT;
       const colors = lightScene ? LIGHT_STAR_COLORS : DARK_STAR_COLORS;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Background
       ctx.globalAlpha = fade;
       ctx.fillStyle = lightScene ? "#edeafb" : "#0a0a0f";
       ctx.fillRect(0, 0, w, h);
 
-      // Star streaks
       const k = Math.max(w, h) * 0.45;
       const cx = w / 2;
       const cy = h / 2;
-      const zSpeed = 0.12 + speed * 3.4; // how fast stars rush toward us
-      const streak = 0.02 + speed * 0.3; // how long the trails are
+      const zSpeed = 0.12 + speed * 3.4;
+      const streak = 0.02 + speed * 0.3;
 
       ctx.lineCap = "round";
       for (const s of stars) {
@@ -195,7 +194,7 @@ function WarpTransition({ type }) {
         const y0 = cy + (s.y / z0) * k;
 
         const offScreen = x1 < -60 || x1 > w + 60 || y1 < -60 || y1 > h + 60;
-        if (s.z < 0.04 || offScreen) {
+        if (!Number.isFinite(s.z) || s.z < 0.04 || offScreen) {
           Object.assign(s, spawn(1));
           continue;
         }
@@ -209,10 +208,9 @@ function WarpTransition({ type }) {
         ctx.stroke();
       }
 
-      // Flash
       if (flash > 0.01) {
         ctx.globalAlpha = fade * flash;
-        ctx.fillStyle = toLight ? "#edeafb" : "#8b7cf6";
+        ctx.fillStyle = "#edeafb";
         ctx.fillRect(0, 0, w, h);
       }
 
@@ -228,8 +226,6 @@ function WarpTransition({ type }) {
     };
   }, [type]);
 
-  if (!type) return null;
-
   return (
     <canvas
       ref={canvasRef}
@@ -244,7 +240,6 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
 
-  // Switch to the "floating" look once the page scrolls
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -252,7 +247,6 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Highlight the link of the section currently on screen
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -275,29 +269,29 @@ function Navbar() {
 
   return (
     <>
-      <WarpTransition type={transition} />
+      {transition && (
+        <WarpTransition key={transition.id} type={transition.type} />
+      )}
 
-      {/* The header is just a transparent, click-through wrapper that positions the pill */}
       <header
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 transition-all duration-300 sm:px-4 ${
           scrolled ? "pt-3" : "pt-5"
         }`}
       >
+        {/* Square-cornered bar, a little taller than before (h-16) */}
         <nav
-          className={`pointer-events-auto flex h-14 w-full items-center justify-between rounded-full border py-2 pr-2 pl-3 backdrop-blur-xl transition-all duration-300 ring-1 ring-inset ring-white/5 sm:pl-4 ${
+          className={`pointer-events-auto flex h-16 w-full items-center justify-between border py-2 pr-3 pl-4 backdrop-blur-xl transition-all duration-300 sm:pl-5 ${
             scrolled
-              ? "max-w-4xl border-border bg-background/60 shadow-xl shadow-black/25"
-              : "max-w-6xl border-border/50 bg-background/30 shadow-none"
+              ? "max-w-5xl border-border bg-background/75 shadow-2xl shadow-black/40"
+              : "max-w-7xl border-border/60 bg-background/40 shadow-none"
           }`}
         >
           {/* Logo */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 font-semibold tracking-tight"
+            className="flex items-center gap-3 text-lg font-bold tracking-tight"
           >
-            <span className="grid size-9 place-items-center rounded-full bg-primary/20 ring-1 ring-primary/40">
-              <Rocket className="size-4 text-accent" />
-            </span>
+            <Logo className="size-10" />
             <span className="hidden sm:inline">Zandro Delgado</span>
           </a>
 
@@ -309,10 +303,10 @@ function Navbar() {
                 <li key={href}>
                   <a
                     href={href}
-                    className={`rounded-full px-3.5 py-1.5 text-sm transition-colors hover:text-foreground ${
+                    className={`relative block px-4 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:origin-left after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 ${
                       isActive
-                        ? "bg-accent/15 text-accent"
-                        : "text-muted-foreground"
+                        ? "text-foreground after:scale-x-100"
+                        : "text-muted-foreground after:scale-x-0"
                     }`}
                   >
                     {label}
@@ -325,33 +319,32 @@ function Navbar() {
           {/* Right side actions */}
           <div className="flex items-center gap-2">
             <Button
-              variant="ghost"
-              size="icon"
+              variant="outline"
+              size="icon-lg"
               onClick={toggleTheme}
-              className="rounded-full bg-secondary/60 hover:bg-secondary"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
               <ThemeIcon className="size-[18px]" />
             </Button>
 
-            <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
-              <a href={RESUME_URL} download>
-                <Download className="size-4" />
-                Resume
-              </a>
+            {/* Desktop resume button (only ONE; the mobile one lives in the menu) */}
+            <Button
+              size="lg"
+              className="hidden sm:inline-flex"
+              nativeButton={false}
+              render={<a href={RESUME_URL} download />}
+            >
+              <Download />
+              Resume
             </Button>
 
-            {/* Mobile menu */}
+            {/* Mobile menu: the trigger is the hamburger, not a resume button */}
             <Sheet>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="rounded-full bg-secondary/60 hover:bg-secondary md:hidden"
-                  aria-label="Open menu"
-                >
-                  <Menu className="size-5" />
-                </Button>
+              <SheetTrigger
+                aria-label="Open menu"
+                className="inline-flex size-12 cursor-pointer items-center justify-center border border-border bg-background/40 text-foreground transition-colors hover:border-hover-2 hover:bg-foreground/10 md:hidden"
+              >
+                <Menu className="size-5" />
               </SheetTrigger>
               <SheetContent side="right" className="w-72">
                 <SheetHeader>
@@ -364,24 +357,30 @@ function Navbar() {
                 <ul className="flex flex-col gap-1 px-4">
                   {links.map(({ label, href }) => (
                     <li key={href}>
-                      <SheetClose asChild>
-                        <a
-                          href={href}
-                          className="block rounded-full px-4 py-2 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                        >
-                          {label}
-                        </a>
+                      <SheetClose
+                        nativeButton={false}
+                        render={
+                          <a
+                            href={href}
+                            className="block px-4 py-2 text-base text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+                          />
+                        }
+                      >
+                        {label}
                       </SheetClose>
                     </li>
                   ))}
                 </ul>
 
                 <div className="px-4 pt-4">
-                  <Button asChild className="w-full rounded-full">
-                    <a href={RESUME_URL} download>
-                      <Download className="size-4" />
-                      Download Resume
-                    </a>
+                  <Button
+                    size="lg"
+                    className="w-full"
+                    nativeButton={false}
+                    render={<a href={RESUME_URL} download />}
+                  >
+                    <Download />
+                    Download Resume
                   </Button>
                 </div>
               </SheetContent>
