@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
-// import Experience from "@/components/sections/Experience";
+import Experience from "@/components/sections/Experience";
 import Contacts from "@/components/sections/Contacts";
 import BackToTop from "@/components/layout/BackToTop";
 
@@ -35,6 +35,7 @@ function App() {
         <Hero />
         <About />
         <Projects />
+        {/* <Experience /> */}
         <Contacts />
       </main>
 

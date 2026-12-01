@@ -201,7 +201,7 @@ function Hero() {
           </p>
 
           <p
-            className="reveal mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0"
+            className="reveal mx-auto mt-6 max-w-xl text-base text-foreground/85 sm:text-lg lg:mx-0"
             style={{ "--d": "0.6s" }}
           >
             Building practical solutions through code, thoughtful

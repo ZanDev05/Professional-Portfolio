@@ -220,13 +220,13 @@ function About() {
           {/* Left: content */}
           <div>
             <Reveal>
-              <GradientText className="text-4xl font-bold tracking-tight sm:text-5xl">
-                About
+              <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
+                About Me
               </GradientText>
             </Reveal>
             <GrowRule delay={250} />
 
-            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground">
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-foreground/85">
               <Reveal delay={100}>
                 <p>
                   I’m a fourth-year{" "}

@@ -147,7 +147,7 @@ function Projects() {
       >
         <div className="mx-auto w-full max-w-6xl">
           <Reveal>
-            <GradientText className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
               Projects
             </GradientText>
           </Reveal>
