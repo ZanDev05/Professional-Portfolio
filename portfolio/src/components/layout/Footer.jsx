@@ -58,17 +58,6 @@ function Footer() {
                 splitLevelClassName="overflow-hidden pb-1"
               />
             </h2>
-
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group relative mt-4 inline-block font-mono text-sm text-muted-foreground transition-colors hover:text-foreground sm:text-base"
-            >
-              {EMAIL}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 bg-linear-to-r from-hover-1 via-hover-2 to-hover-3 transition-transform duration-300 group-hover:scale-x-100"
-              />
-            </a>
           </div>
 
           <ul className="flex items-center gap-3">

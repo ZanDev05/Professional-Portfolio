@@ -5,9 +5,8 @@ import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 // import Experience from "@/components/sections/Experience";
 import Contacts from "@/components/sections/Contacts";
+import BackToTop from "@/components/layout/BackToTop";
 
-// Space background: nebula glow and drifting, twinkling stars.
-// The "camera" only pans left and right.
 function SpaceBackground() {
   return (
     <div
@@ -40,6 +39,7 @@ function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }
