@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, MapPin, Terminal } from "lucide-react";
+import { Download, Mail, MapPin, Terminal } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 import SmoothCursor from "@/components/ui/SmoothCursor";
 import DotGrid from "@/components/ui/DotGrid";
@@ -8,7 +9,24 @@ import TechText from "@/components/ui/TechText";
 import profilePicture from "@/assets/profile_picture_raw.jpg";
 
 const NAME = "Zandro Delgado";
+const EMAIL = "zandrodelgado33@gmail.com";
 const RESUME_URL = "/resume/Zandro_Francis_Delgado_Resume.pdf";
+
+const contacts = [
+  { label: "Email", href: `mailto:${EMAIL}`, icon: Mail, external: false },
+  {
+    label: "GitHub",
+    href: "https://github.com/ZanDev05",
+    icon: FaGithub,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/zandro-francis-delgado-519b372a2/",
+    icon: FaLinkedinIn,
+    external: true,
+  },
+];
 
 const roles = [
   "Full-Stack Developer",
@@ -24,7 +42,6 @@ const techStack = [
   "Tailwind CSS",
 ];
 
-// Corner brackets that draw in around the photo (and open up on hover)
 const brackets = [
   "-top-3 -left-3 border-t-2 border-l-2",
   "-top-3 -right-3 border-t-2 border-r-2",
@@ -32,15 +49,14 @@ const brackets = [
   "-bottom-3 -right-3 border-b-2 border-r-2",
 ];
 
-// Shared look for the two hero buttons (React Bits Specular Button)
 const specularProps = {
   as: "a",
   size: "md",
-  radius: 0, // square corners
-  textColor: "var(--foreground)", // readable in light and dark mode
+  radius: 0,
+  textColor: "var(--foreground)",
   tint: "var(--foreground)",
   tintOpacity: 0.05,
-  lineColor: "#8b7cf6", // must be a real color, not var(...)
+  lineColor: "#8b7cf6",
   baseColor: "#5b4bdb",
 };
 
@@ -48,7 +64,6 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Types a word letter by letter, pauses, deletes it, then moves to the next one.
 function useTypewriter(words) {
   const reduceMotion = prefersReducedMotion();
   const [text, setText] = useState("");
@@ -87,7 +102,6 @@ function useTypewriter(words) {
   return reduceMotion ? words[0] : text;
 }
 
-// Photo spotlight: tells the CSS where the mouse is inside the photo (--mx / --my)
 const moveSpotlight = (e) => {
   const box = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
@@ -100,15 +114,11 @@ const resetSpotlight = (e) => {
 
 function Hero() {
   const role = useTypewriter(roles);
-  // The name is centered on small screens and left-aligned on large ones
   const [wide] = useState(
     () => window.matchMedia("(min-width: 1024px)").matches,
   );
   const sectionRef = useRef(null);
 
-  // Scroll animation: sets --p (0 at the top, 1 once you've scrolled past the hero).
-  // The CSS (.hero-scroll-text / .hero-scroll-photo) reads it, so the hero
-  // splits apart and fades as you scroll down, and comes back as you scroll up.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || prefersReducedMotion()) return;
@@ -140,14 +150,11 @@ function Hero() {
       id="home"
       className="relative flex min-h-svh scroll-mt-24 items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6"
     >
-      {/* Smooth triangle cursor (renders into document.body) */}
       <SmoothCursor />
 
-      {/* Dots that react to the cursor */}
       <DotGrid className="pointer-events-none absolute inset-0 h-full w-full" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-12">
-        {/* ---------- Left: name and intro ---------- */}
         <div className="hero-scroll-text flex flex-col items-center text-center lg:items-start lg:text-left">
           <p
             className="reveal inline-flex items-center gap-2 border border-border bg-background/40 px-3.5 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur-sm"
@@ -157,8 +164,6 @@ function Hero() {
             Cebu City, Philippines
           </p>
 
-          {/* Name drawn by React Bits TechText: hover, click or drag the letters.
-              The height of the h1 gives the canvas room for its labels. */}
           <h1
             className="reveal mt-2 h-32 w-full max-w-[30rem] lg:-ml-6"
             style={{ "--d": "0.2s" }}
@@ -178,7 +183,6 @@ function Hero() {
             />
           </h1>
 
-          {/* Bar that grows under the name */}
           <span
             aria-hidden="true"
             className="rule-grow block h-[3px] w-28 bg-foreground"
@@ -200,9 +204,9 @@ function Hero() {
             className="reveal mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0"
             style={{ "--d": "0.6s" }}
           >
-            I design and build full-stack web apps, from Django REST APIs and
-            Supabase databases to responsive React interfaces, and ship them
-            live on Vercel and Render.
+            Building practical solutions through code, thoughtful
+            problem-solving, and continuous learning. Passionate about creating
+            reliable and meaningful software applications.
           </p>
 
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
@@ -229,22 +233,40 @@ function Hero() {
               Download resume
             </SpecularButton>
           </div>
+
+          <ul
+            className="reveal mt-5 flex items-center justify-center gap-3 lg:justify-start"
+            style={{ "--d": "1.25s" }}
+          >
+            {contacts.map(({ label, href, icon: Icon, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  {...(external
+                    ? { target: "_blank", rel: "noreferrer noopener" }
+                    : {})}
+                  className="btn-outline inline-flex size-11 items-center justify-center border bg-background/40 backdrop-blur-sm"
+                >
+                  <Icon className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* ---------- Right: photo card ---------- */}
         <div
           className="reveal relative order-first flex items-center justify-center lg:order-last"
           style={{ "--d": "0.35s" }}
         >
           <div className="hero-scroll-photo flex w-full justify-center">
             <div className="group float-slow relative w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-[30rem]">
-              {/* Gradient glow: only appears on hover */}
               <div
                 aria-hidden="true"
                 className="absolute -inset-4 bg-linear-to-br from-foreground/25 via-foreground/10 to-transparent opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
               />
 
-              {/* Corner brackets */}
               {brackets.map((pos, i) => (
                 <span
                   key={pos}
@@ -267,15 +289,12 @@ function Hero() {
                   onPointerMove={moveSpotlight}
                   onPointerLeave={resetSpotlight}
                 >
-                  {/* Normal color photo */}
                   <img
                     src={profilePicture}
                     alt="Portrait of Zandro Delgado"
                     className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  {/* On hover the photo turns black and white EXCEPT in a circle
-                    around the cursor, which stays in normal color (see .photo-gray) */}
                   <div
                     aria-hidden="true"
                     className="photo-gray pointer-events-none absolute inset-0"

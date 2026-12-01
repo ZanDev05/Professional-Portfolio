@@ -828,6 +828,8 @@ const Lanyard = ({
   finish = "glossy",
   cornerRadius = 0.3,
   size = 0.6,
+  // "left" | "center" | "right", or a number from 0 to 1 (0 = left edge of the
+  // canvas, 1 = right edge) to hang the strap from an exact horizontal spot
   anchor = "center",
   strapLength = 0.5,
   strapImage,
@@ -840,6 +842,11 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  // Set to true when the lanyard is a full-width layer behind/over other
+  // content (give its wrapper pointer-events-none). The card is then grabbed
+  // by listening on the window instead of the canvas, so the canvas never
+  // blocks clicks or text selection on the content around it.
+  trackWindow = false,
   className = "",
   style,
 }) => {
@@ -868,6 +875,7 @@ const Lanyard = ({
     breeze,
     interactive,
     intro,
+    trackWindow,
   };
 
   useEffect(() => {
@@ -896,6 +904,11 @@ const Lanyard = ({
     canvas.className = "lanyard-canvas";
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
+
+    // Full-width mode: the canvas ignores the mouse entirely and the window
+    // listens instead (read once, when the lanyard mounts)
+    const windowMode = settingsRef.current.trackWindow;
+    if (windowMode) canvas.style.pointerEvents = "none";
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
@@ -1085,7 +1098,13 @@ const Lanyard = ({
         .set(0.5, 4.5, 8)
         .normalize()
         .transformDirection(camera.matrixWorldInverse);
-      const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
+      // A number places the strap at that fraction of the canvas width;
+      // the names keep their original positions
+      const anchorFraction =
+        typeof s.anchor === "number"
+          ? clamp(s.anchor, 0, 1)
+          : (ANCHORS[s.anchor] ?? 0.5);
+      const anchorX = (anchorFraction - 0.5) * viewWidth;
       const anchorY = viewHeight / 2 + 0.2;
       const cardTop =
         viewHeight / 2 -
@@ -1375,8 +1394,11 @@ const Lanyard = ({
       return hits[0] || null;
     };
 
+    // In window mode the cursor is set on <body> (the canvas ignores the mouse)
+    const cursorTarget = windowMode ? document.body : canvas;
     const setCursor = (value) => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (cursorTarget.style.cursor !== value)
+        cursorTarget.style.cursor = value;
     };
 
     const flip = (point) => {
@@ -1396,6 +1418,7 @@ const Lanyard = ({
 
     const onPointerDown = (event) => {
       if (!settingsRef.current.interactive || event.button > 0) return;
+      if (windowMode && !visible) return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
@@ -1415,7 +1438,7 @@ const Lanyard = ({
         time: performance.now(),
         point: hit.point.clone(),
       };
-      canvas.setPointerCapture?.(event.pointerId);
+      if (!windowMode) canvas.setPointerCapture?.(event.pointerId);
       setCursor("grabbing");
       event.preventDefault();
       start();
@@ -1435,6 +1458,7 @@ const Lanyard = ({
         return;
       }
       if (event.pointerType === "touch") return;
+      if (windowMode && !visible) return;
       hovering = !!pickCard();
       setCursor(hovering ? "grab" : "");
     };
@@ -1449,7 +1473,7 @@ const Lanyard = ({
       )
         flip(press.point);
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
+      if (!windowMode) canvas.releasePointerCapture?.(event.pointerId);
       setCursor(hovering && event.pointerType !== "touch" ? "grab" : "");
       start();
     };
@@ -1457,16 +1481,19 @@ const Lanyard = ({
     const onTouchStart = (event) => {
       if (!settingsRef.current.interactive || event.touches.length !== 1)
         return;
+      if (windowMode && !visible) return;
       toPointer(event.touches[0]);
       if (pickCard()) event.preventDefault();
     };
 
-    canvas.addEventListener("pointerdown", onPointerDown);
-    canvas.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
-    canvas.addEventListener("lostpointercapture", onPointerUp);
-    canvas.addEventListener("touchstart", onTouchStart, { passive: false });
+    // Listen on the canvas normally, or on the whole window in full-width mode
+    const events = windowMode ? window : canvas;
+    events.addEventListener("pointerdown", onPointerDown);
+    events.addEventListener("pointermove", onPointerMove);
+    events.addEventListener("pointerup", onPointerUp);
+    events.addEventListener("pointercancel", onPointerUp);
+    if (!windowMode) canvas.addEventListener("lostpointercapture", onPointerUp);
+    events.addEventListener("touchstart", onTouchStart, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1499,12 +1526,14 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("lostpointercapture", onPointerUp);
-      canvas.removeEventListener("touchstart", onTouchStart);
+      events.removeEventListener("pointerdown", onPointerDown);
+      events.removeEventListener("pointermove", onPointerMove);
+      events.removeEventListener("pointerup", onPointerUp);
+      events.removeEventListener("pointercancel", onPointerUp);
+      if (!windowMode)
+        canvas.removeEventListener("lostpointercapture", onPointerUp);
+      events.removeEventListener("touchstart", onTouchStart);
+      if (windowMode) document.body.style.cursor = "";
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(
         (mesh) => mesh.geometry?.dispose(),
       );

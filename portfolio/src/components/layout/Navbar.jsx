@@ -14,22 +14,18 @@ import {
 
 const links = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   // { label: "Experience", href: "#experience" }, // uncomment when you add it
-  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
 const RESUME_URL = "/resume/Zandro_Francis_Delgado_Resume.pdf";
 
-// ---- Warp transition settings ----
 const TRANSITION_MS = 2200;
 const SWITCH_AT = 0.58;
 const SWITCH_MS = Math.round(TRANSITION_MS * SWITCH_AT);
 const STAR_COUNT = 420;
 
-// Neutral colors (no indigo/violet in the theme itself)
 const DARK_STAR_COLORS = ["#edeafb", "#9c97c4", "#ffffff"];
 const LIGHT_STAR_COLORS = ["#1c1b2e", "#2e2a4f", "#12121c"];
 
@@ -278,7 +274,6 @@ function Navbar() {
           scrolled ? "pt-3" : "pt-5"
         }`}
       >
-        {/* Square-cornered bar, a little taller than before (h-16) */}
         <nav
           className={`pointer-events-auto flex h-16 w-full items-center justify-between border py-2 pr-3 pl-4 backdrop-blur-xl transition-all duration-300 sm:pl-5 ${
             scrolled
@@ -286,7 +281,6 @@ function Navbar() {
               : "max-w-7xl border-border/60 bg-background/40 shadow-none"
           }`}
         >
-          {/* Logo */}
           <a
             href="#home"
             className="flex items-center gap-3 text-lg font-bold tracking-tight"
@@ -295,7 +289,6 @@ function Navbar() {
             <span className="hidden sm:inline">Zandro Delgado</span>
           </a>
 
-          {/* Desktop links */}
           <ul className="hidden items-center gap-1 md:flex">
             {links.map(({ label, href }) => {
               const isActive = active === href.slice(1);
@@ -316,7 +309,6 @@ function Navbar() {
             })}
           </ul>
 
-          {/* Right side actions */}
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
@@ -327,7 +319,6 @@ function Navbar() {
               <ThemeIcon className="size-[18px]" />
             </Button>
 
-            {/* Desktop resume button (only ONE; the mobile one lives in the menu) */}
             <Button
               size="lg"
               className="hidden sm:inline-flex"
@@ -338,7 +329,6 @@ function Navbar() {
               Resume
             </Button>
 
-            {/* Mobile menu: the trigger is the hamburger, not a resume button */}
             <Sheet>
               <SheetTrigger
                 aria-label="Open menu"
