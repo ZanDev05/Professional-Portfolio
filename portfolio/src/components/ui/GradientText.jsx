@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "./GradientText.css";
 
@@ -8,11 +8,20 @@ const VARIANTS = ["linear", "flow", "conic"];
 const ANGLES = { horizontal: 90, vertical: 180, diagonal: 135 };
 const TAU = Math.PI * 2;
 
+/* Dark mode gets lighter tones, light mode gets darker tones. */
+const DARK_COLORS = ["#8B7CF6", "#B9B0FB", "#EDEAFB"];
+const LIGHT_COLORS = ["#2A1D8F", "#4B3BC4", "#6D5CE8"];
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const readIsDark = () =>
+  typeof document !== "undefined" &&
+  document.documentElement.classList.contains("dark");
 
 export default function GradientText({
   children,
-  colors = ["#5B4BDB", "#8B7CF6", "#EDEAFB"],
+  colors = DARK_COLORS,
+  lightColors = LIGHT_COLORS,
   animationSpeed = 8,
   variant = "linear",
   angle = 90,
@@ -30,10 +39,24 @@ export default function GradientText({
   const rootRef = useRef(null);
   const settingsRef = useRef(null);
   const wakeRef = useRef(null);
+  const [isDark, setIsDark] = useState(readIsDark);
+
+  /* Follow the `dark` class on <html>, which the navbar toggles. */
+  useEffect(() => {
+    const html = document.documentElement;
+    const sync = () => setIsDark(html.classList.contains("dark"));
+    sync();
+
+    const observer = new MutationObserver(sync);
+    observer.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const active = isDark ? colors : lightColors;
   const palette =
-    colors.length > 1
-      ? colors
-      : [colors[0] ?? "#ffffff", colors[0] ?? "#ffffff"];
+    active.length > 1
+      ? active
+      : [active[0] ?? "#ffffff", active[0] ?? "#ffffff"];
 
   settingsRef.current = {
     colors: palette,

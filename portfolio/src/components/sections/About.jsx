@@ -1,7 +1,28 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  SiJavascript,
+  SiTypescript,
+  SiPython,
+  SiC,
+  SiOpenjdk,
+  SiSharp,
+  SiReact,
+  SiTailwindcss,
+  SiBootstrap,
+  SiHtml5,
+  SiCss,
+  SiDjango,
+  SiDotnet,
+  SiPostgresql,
+  SiMysql,
+  SiSupabase,
+  SiGit,
+  SiGithub,
+  SiVercel,
+  SiRender,
+} from "react-icons/si";
 
 import GradientText from "@/components/ui/GradientText";
-import CurvedLoop from "@/components/ui/CurvedLoop";
 import profilePicture from "@/assets/profile_picture_raw.jpg";
 import Logo from "@/assets/favicon.svg";
 
@@ -11,14 +32,107 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const MOTION =
-  "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+const stack = [
+  {
+    layer: "Programming Languages",
+    tools: [
+      {
+        name: "Javascript",
+        icon: SiJavascript,
+        light: "#B39B00",
+        dark: "#F7DF1E",
+      },
+      {
+        name: "Typescript",
+        icon: SiTypescript,
+        light: "#3178C6",
+        dark: "#5B9BE0",
+      },
+      { name: "Python", icon: SiPython, light: "#3776AB", dark: "#6BA6DB" },
+      { name: "C Programming", icon: SiC, light: "#00599C", dark: "#659AD2" },
+      { name: "Java", icon: SiOpenjdk, light: "#C26E00", dark: "#F89820" },
+      { name: "C#", icon: SiSharp, light: "#68217A", dark: "#B574B0" },
+    ],
+  },
+  {
+    layer: "Interfaces & Styling",
+    tools: [
+      { name: "React.js", icon: SiReact, light: "#0A8FB5", dark: "#61DAFB" },
+      {
+        name: "Tailwind CSS",
+        icon: SiTailwindcss,
+        light: "#0891B2",
+        dark: "#22D3EE",
+      },
+      {
+        name: "Bootstrap 5",
+        icon: SiBootstrap,
+        light: "#7952B3",
+        dark: "#A98BE0",
+      },
+      { name: "HTML 5", icon: SiHtml5, light: "#C73E1D", dark: "#F2704A" },
+      { name: "CSS 3", icon: SiCss, light: "#1572B6", dark: "#4DA3E8" },
+    ],
+  },
+  {
+    layer: "Backend Framework",
+    tools: [
+      {
+        name: "Django Rest Framework",
+        icon: SiDjango,
+        light: "#1F8A62",
+        dark: "#44B78B",
+      },
+      {
+        name: "ASP.NET Core",
+        icon: SiDotnet,
+        light: "#512BD4",
+        dark: "#9B82F0",
+      },
+    ],
+  },
+  {
+    layer: "Database Management",
+    tools: [
+      {
+        name: "Postgresql",
+        icon: SiPostgresql,
+        light: "#2F5AC7",
+        dark: "#6C8FEF",
+      },
+      { name: "MySql", icon: SiMysql, light: "#35688C", dark: "#5BA0D0" },
+      { name: "Supabase", icon: SiSupabase, light: "#1F9D63", dark: "#3ECF8E" },
+    ],
+  },
+  {
+    layer: "Tools & Platforms",
+    tools: [
+      { name: "Git", icon: SiGit, light: "#D43E20", dark: "#F46A4E" },
+      { name: "GitHub", icon: SiGithub, light: "#181717", dark: "#FFFFFF" },
+      { name: "Vercel", icon: SiVercel, light: "#000000", dark: "#FFFFFF" },
+      { name: "Render", icon: SiRender, light: "#1A1A1A", dark: "#FFFFFF" },
+    ],
+  },
+];
 
-const HIDDEN = {
-  up: { below: "translate-y-10", above: "-translate-y-10" },
-  left: { below: "-translate-x-12", above: "-translate-x-12" },
-  right: { below: "translate-x-12", above: "translate-x-12" },
-};
+const education = [
+  {
+    school: "Cebu Technological University – Main Campus",
+    program: "Bachelor of Science in Information Technology",
+    label: "College, year 4 of 4",
+    expected: "Expected graduation: July 2027",
+    years: 4,
+    done: 3,
+    current: true,
+  },
+  {
+    school: "University of Cebu – Banilad Campus",
+    program: "TVL – Information and Communications Technology",
+    label: "Senior high, completed",
+    years: 2,
+    done: 2,
+  },
+];
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(
@@ -60,17 +174,19 @@ function useReveal(threshold = 0.2) {
   return { ref, state };
 }
 
-function Reveal({ from = "up", delay = 0, className = "", children }) {
+function Reveal({ delay = 0, className = "", children }) {
   const { ref, state } = useReveal();
   const shown = state === "visible";
 
   return (
     <div
       ref={ref}
-      className={`${MOTION} ${
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown
-          ? "translate-x-0 translate-y-0 opacity-100"
-          : `opacity-0 ${HIDDEN[from][state]}`
+          ? "translate-y-0 opacity-100"
+          : `opacity-0 ${
+              state === "above" ? "-translate-y-10" : "translate-y-10"
+            }`
       } ${className}`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
     >
@@ -87,7 +203,7 @@ function GrowRule({ delay = 0 }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground ${MOTION} ${
+      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown ? "scale-x-100" : "scale-x-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
@@ -95,109 +211,180 @@ function GrowRule({ delay = 0 }) {
   );
 }
 
-function Highlight({ delay = 0, children }) {
-  const { ref, state } = useReveal();
+function FlowLine({ delay = 0 }) {
+  const { ref, state } = useReveal(0.05);
   const shown = state === "visible";
 
   return (
-    <div ref={ref} className="relative pl-4">
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="absolute top-[11px] -bottom-[31px] -left-[19px] w-px bg-border"
+    >
       <span
-        aria-hidden="true"
-        className={`absolute top-0 left-0 h-full w-[3px] origin-top bg-foreground ${MOTION} ${
+        className={`block h-full w-full origin-top bg-[#5b4bdb] dark:bg-[#8b7cf6] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           shown ? "scale-y-100" : "scale-y-0"
         }`}
         style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
       />
-      <div
-        className={`${MOTION} ${
-          shown ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
-        }`}
-        style={{ transitionDelay: shown ? `${delay + 200}ms` : "0ms" }}
-      >
-        {children}
+    </div>
+  );
+}
+
+function TechStackPanel() {
+  return (
+    <div className="flex h-full flex-col border border-border bg-card/60 p-4 backdrop-blur-sm sm:p-5">
+      <GradientText className="text-2xl font-bold tracking-tight">
+        My Current Tech Stack
+      </GradientText>
+
+      <div className="mt-5 space-y-5 pl-6">
+        {stack.map(({ layer, tools }, i) => (
+          <div key={layer} className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 -left-6 z-10 size-2.5 border-2 border-[#5b4bdb] bg-background dark:border-[#8b7cf6]"
+            />
+
+            {i < stack.length - 1 && <FlowLine delay={i * 150 + 400} />}
+
+            <h3 className="font-heading text-sm font-semibold text-foreground">
+              {layer}
+            </h3>
+
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {tools.map(({ name, icon: Icon, light, dark }) => (
+                <li
+                  key={name}
+                  style={{ "--brand-l": light, "--brand-d": dark }}
+                  className="group inline-flex items-center gap-1.5 border border-border bg-secondary/50 px-2 py-1.5 font-mono text-xs text-foreground transition-[transform,border-color,background-color] duration-300 ease-out [--brand:var(--brand-l)] hover:scale-105 hover:border-[color:var(--brand)] hover:bg-secondary motion-reduce:transition-none motion-reduce:hover:scale-100 dark:[--brand:var(--brand-d)]"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="size-4 text-[color:var(--brand)]"
+                  />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-function LoopDivider() {
+function YearBar({ total, done, current }) {
   return (
-    <div className="relative z-0 overflow-x-clip py-4 text-foreground [&_.curved-loop-jacket]:min-h-0!">
-      {/* First Curved Loop */}
-      <div className="flex aspect-[1440/80] w-full items-center overflow-hidden">
-        <div className="w-full shrink-0">
-          <CurvedLoop
-            marqueeText="Full-Stack Developer"
-            direction="right"
-            shape="wave"
-            curveAmount={60}
-            speed={1.5}
-            fontSize={30}
-            fontWeight={700}
-            letterSpacing={-0.5}
-            separator="✦"
-            separatorColor="#8b7cf6"
-            edgeFade={0.25}
-            scrollBoost={1}
-            className="font-heading"
-          />
-        </div>
-      </div>
+    <div aria-hidden="true" className="flex gap-1">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={`h-1.5 flex-1 ${
+            i < done
+              ? "bg-[#5b4bdb] dark:bg-[#8b7cf6]"
+              : current && i === done
+                ? "bg-[#5b4bdb]/40 dark:bg-[#8b7cf6]/40 motion-safe:animate-pulse"
+                : "bg-border"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
-      {/* Second Curved Loop */}
-      <div className="mt-2 flex aspect-[1440/80] w-full items-center overflow-hidden">
-        <div className="w-full shrink-0">
-          <CurvedLoop
-            marqueeText="Backend & REST API Design"
-            direction="left"
-            shape="wave"
-            curveAmount={-60}
-            speed={1.5}
-            fontSize={30}
-            fontWeight={700}
-            letterSpacing={-0.5}
-            outline
-            separator="✦"
-            separatorColor="#8b7cf6"
-            edgeFade={0.25}
-            scrollBoost={1}
-            className="font-heading"
-          />
-        </div>
+function EducationPanel() {
+  return (
+    <div className="flex h-full flex-col border border-border bg-card/60 p-4 backdrop-blur-sm sm:p-5">
+      <GradientText className="text-2xl font-bold tracking-tight">
+        Education
+      </GradientText>
+
+      <div className="mt-5 space-y-5 pl-6">
+        {education.map((item, i) => (
+          <div key={item.school} className="relative">
+            <span
+              aria-hidden="true"
+              className={`absolute top-1.5 -left-6 z-10 size-2.5 border-2 border-[#5b4bdb] dark:border-[#8b7cf6] ${
+                item.current
+                  ? "bg-[#5b4bdb] dark:bg-[#8b7cf6]"
+                  : "bg-background"
+              }`}
+            />
+
+            {i < education.length - 1 && <FlowLine delay={500} />}
+
+            <h3 className="font-heading text-base leading-snug font-semibold text-foreground">
+              {item.school}
+            </h3>
+
+            <p className="mt-1 text-sm text-foreground/80">{item.program}</p>
+
+            <div className="mt-2.5 flex items-center gap-3">
+              <div className="w-20 shrink-0">
+                <YearBar
+                  total={item.years}
+                  done={item.done}
+                  current={item.current}
+                />
+              </div>
+
+              <span className="font-mono text-xs text-foreground/70">
+                {item.label}
+              </span>
+            </div>
+
+            {item.expected && (
+              <p className="mt-1.5 font-mono text-xs text-foreground">
+                {item.expected}
+              </p>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
 function About() {
+  useEffect(() => {
+    document.title = "About Me | Zandro Delgado";
+  }, []);
   const sectionRef = useRef(null);
   const isLg = useMediaQuery("(min-width: 1024px)");
 
   const lanyard = useReveal(0.1);
   const lanyardShown = lanyard.state === "visible";
   const [lanyardSeen, setLanyardSeen] = useState(false);
+
   if (lanyardShown && !lanyardSeen) setLanyardSeen(true);
 
   const [anchor, setAnchor] = useState(0.75);
 
   useEffect(() => {
     if (!isLg) return;
+
     const section = sectionRef.current;
     const column = lanyard.ref.current;
+
     if (!section || !column) return;
 
     const update = () => {
       const s = section.getBoundingClientRect();
       const c = column.getBoundingClientRect();
+
       if (!s.width) return;
+
       const x = (c.left + c.width / 2 - s.left) / s.width;
       setAnchor(Math.min(0.95, Math.max(0.05, x)));
     };
 
     update();
+
     const observer = new ResizeObserver(update);
     observer.observe(section);
     observer.observe(column);
+
     return () => observer.disconnect();
   }, [isLg, lanyard.ref]);
 
@@ -208,134 +395,99 @@ function About() {
   };
 
   return (
-    <>
-      <LoopDivider />
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-28 pb-10 sm:px-6"
+    >
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        {/* About */}
+        <div className="lg:col-start-1 lg:row-start-1">
+          <Reveal>
+            <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
+              About Me
+            </GradientText>
+          </Reveal>
 
-      <section
-        ref={sectionRef}
-        id="about"
-        className="relative flex min-h-svh scroll-mt-0 items-center overflow-x-clip px-4 pt-28 pb-20 sm:px-6"
-      >
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-          {/* Left: content */}
-          <div>
-            <Reveal>
-              <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
-                About Me
-              </GradientText>
+          <GrowRule delay={250} />
+
+          <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
+            <Reveal delay={100}>
+              <p>
+                I’m Zandro Francis J. Delgado, a fourth-year{" "}
+                <strong className="font-semibold text-foreground">
+                  Bachelor of Science in Information Technology
+                </strong>{" "}
+                student at Cebu Technological University – Main Campus, focused
+                on backend development, database management, and full-stack
+                applications.
+              </p>
             </Reveal>
-            <GrowRule delay={250} />
 
-            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-foreground/85">
-              <Reveal delay={100}>
-                <p>
-                  I’m a fourth-year{" "}
-                  <strong className="font-semibold text-foreground">
-                    Bachelor of Science in Information Technology
-                  </strong>{" "}
-                  student at Cebu Technological University – Main Campus,
-                  interested in backend development, database management, and
-                  full-stack application development.
-                </p>
-              </Reveal>
-
-              <Reveal delay={150}>
-                <p>
-                  I have hands-on experience building academic and practical
-                  software projects using Python, Django, Django REST Framework,
-                  JavaScript, React.js, and PostgreSQL. My experience includes
-                  developing backend APIs, designing database structures,
-                  implementing application features, and working with web
-                  application deployment.
-                </p>
-              </Reveal>
-
-              <Highlight delay={100}>
-                <p>
-                  One of my current projects is{" "}
-                  <strong className="font-semibold text-foreground">
-                    HIVe: A Gamified HIV Education with AI-Driven Behavioral
-                    Risk Assessment and Public Health Decision Support in the
-                    Philippines
-                  </strong>
-                  .
-                </p>
-                <p className="mt-3">
-                  This capstone project combines a React frontend, Django
-                  backend, PostgreSQL through Supabase, and a Unity-based 3D
-                  educational game. It also incorporates an Ordinal Logistic
-                  Regression model to analyze aggregated player decision-making
-                  patterns and classify behavioral risk levels. Through this
-                  project, I’m gaining experience in application development,
-                  data processing workflows, and integrating software components
-                  into a larger system.
-                </p>
-              </Highlight>
-
-              <Reveal>
-                <p>
-                  I enjoy learning through hands-on development, solving
-                  technical problems, and building systems that address
-                  practical needs. I’m also interested in API development,
-                  database administration, and software quality assurance, and I
-                  continue to strengthen my skills through project work.
-                </p>
-              </Reveal>
-
-              <Reveal>
-                <p>
-                  I’m open to{" "}
-                  <strong className="font-semibold text-foreground">
-                    internship and OJT opportunities
-                  </strong>
-                  , as well as suitable entry-level IT and software development
-                  roles, where I can contribute to a team, gain industry
-                  experience, and continue developing as a software
-                  professional.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-
-          <div ref={lanyard.ref} className="relative h-[520px] lg:h-[30rem]">
-            {!isLg && lanyardSeen && (
-              <div
-                className={`absolute inset-y-0 -right-4 -left-4 sm:-right-6 sm:-left-6 ${MOTION} ${
-                  lanyardShown ? "opacity-100" : "opacity-0"
-                }`}
-                style={{ transitionDelay: lanyardShown ? "200ms" : "0ms" }}
-              >
-                <Suspense fallback={null}>
-                  <Lanyard
-                    {...lanyardProps}
-                    anchor="center"
-                    className="h-full w-full"
-                  />
-                </Suspense>
-              </div>
-            )}
+            <Reveal delay={150}>
+              <p>
+                I learn best by building. I enjoy solving technical problems and
+                creating systems that meet practical needs, and I’m looking for
+                an internship where I can keep growing through real project
+                work.
+              </p>
+            </Reveal>
           </div>
         </div>
 
-        {isLg && lanyardSeen && (
-          <div
-            className={`pointer-events-none absolute inset-0 z-10 ${MOTION} ${
-              lanyardShown ? "opacity-100" : "opacity-0"
-            }`}
-            style={{ transitionDelay: lanyardShown ? "200ms" : "0ms" }}
-          >
-            <Suspense fallback={null}>
-              <Lanyard
-                {...lanyardProps}
-                anchor={anchor}
-                trackWindow
-                className="h-full w-full"
-              />
-            </Suspense>
-          </div>
-        )}
-      </section>
-    </>
+        {/* Lanyard column */}
+        <div
+          ref={lanyard.ref}
+          className="relative h-[520px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[30rem] lg:self-center"
+        >
+          {!isLg && lanyardSeen && (
+            <div
+              className={`absolute inset-y-0 -right-4 -left-4 sm:-right-6 sm:-left-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                lanyardShown ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ transitionDelay: lanyardShown ? "200ms" : "0ms" }}
+            >
+              <Suspense fallback={null}>
+                <Lanyard
+                  {...lanyardProps}
+                  anchor="center"
+                  className="h-full w-full"
+                />
+              </Suspense>
+            </div>
+          )}
+        </div>
+
+        {/* Tech stack + education, side by side */}
+        <div className="grid gap-4 md:grid-cols-[1.15fr_1fr] lg:col-start-1 lg:row-start-2 lg:grid-cols-1 xl:grid-cols-[1.15fr_1fr]">
+          <Reveal delay={150} className="h-full">
+            <TechStackPanel />
+          </Reveal>
+
+          <Reveal delay={250} className="h-full">
+            <EducationPanel />
+          </Reveal>
+        </div>
+      </div>
+
+      {isLg && lanyardSeen && (
+        <div
+          className={`pointer-events-none absolute inset-0 z-10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            lanyardShown ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ transitionDelay: lanyardShown ? "200ms" : "0ms" }}
+        >
+          <Suspense fallback={null}>
+            <Lanyard
+              {...lanyardProps}
+              anchor={anchor}
+              trackWindow
+              className="h-full w-full"
+            />
+          </Suspense>
+        </div>
+      )}
+    </section>
   );
 }
 

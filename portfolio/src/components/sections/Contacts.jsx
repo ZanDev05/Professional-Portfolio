@@ -12,7 +12,12 @@ import WarpText from "@/components/ui/WarpText";
 const MY_EMAIL = "zandrodelgado33@gmail.com";
 
 const contactDetails = [
-  { label: "Email", value: MY_EMAIL, href: `mailto:${MY_EMAIL}`, icon: Mail },
+  {
+    label: "Email",
+    value: MY_EMAIL,
+    href: `mailto:${MY_EMAIL}`,
+    icon: Mail,
+  },
   {
     label: "Phone",
     value: "+63 927 365 0567",
@@ -31,16 +36,6 @@ const contactDetails = [
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const MOTION =
-  "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
-
-const HIDDEN = {
-  up: { below: "translate-y-10", above: "-translate-y-10" },
-  left: { below: "-translate-x-16", above: "-translate-x-16" },
-  right: { below: "translate-x-16", above: "translate-x-16" },
-  zoom: { below: "scale-90", above: "scale-90" },
-};
 
 function useReveal(threshold = 0.2) {
   const ref = useRef(null);
@@ -71,13 +66,20 @@ function Reveal({ from = "up", delay = 0, className = "", children }) {
   const { ref, state } = useReveal();
   const shown = state === "visible";
 
+  const hiddenTransform = {
+    up: state === "above" ? "-translate-y-10" : "translate-y-10",
+    left: "-translate-x-16",
+    right: "translate-x-16",
+    zoom: "scale-90",
+  };
+
   return (
     <div
       ref={ref}
-      className={`${MOTION} ${
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown
           ? "translate-x-0 translate-y-0 scale-100 opacity-100"
-          : `opacity-0 ${HIDDEN[from][state]}`
+          : `opacity-0 ${hiddenTransform[from]}`
       } ${className}`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
     >
@@ -94,16 +96,13 @@ function GrowRule({ delay = 0 }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className={`mt-3 block h-[3px] w-20 origin-left bg-foreground ${MOTION} ${
+      className={`mt-3 block h-[3px] w-20 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown ? "scale-x-100" : "scale-x-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
     />
   );
 }
-
-const FIELD =
-  "rounded-none border-0 border-b bg-transparent px-0 shadow-none focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent";
 
 function ComposeEmail() {
   const [subject, setSubject] = useState("");
@@ -112,17 +111,20 @@ function ComposeEmail() {
 
   const copyEmail = async () => {
     const text = `To: ${MY_EMAIL}\nSubject: ${subject}\n\n${message}`;
+
     try {
       await navigator.clipboard.writeText(text);
       setCopyStatus("Copied");
     } catch {
       setCopyStatus("Copy failed");
     }
+
     setTimeout(() => setCopyStatus("Copy"), 2000);
   };
 
   const openGmail = (event) => {
     event.preventDefault();
+
     const params = new URLSearchParams({
       view: "cm",
       fs: "1",
@@ -130,6 +132,7 @@ function ComposeEmail() {
       su: subject,
       body: message,
     });
+
     window.open(
       `https://mail.google.com/mail/?${params}`,
       "_blank",
@@ -146,6 +149,7 @@ function ComposeEmail() {
 
   return (
     <Card className="gap-0 overflow-hidden rounded-2xl p-0 shadow-xl">
+      {/* Email header */}
       <div className="flex items-center gap-3 border-b bg-muted px-7 py-4 text-lg font-medium">
         <Mail className="size-5" aria-hidden="true" />
         New Message
@@ -161,10 +165,12 @@ function ComposeEmail() {
           ) : (
             <Copy className="size-5" aria-hidden="true" />
           )}
+
           <span aria-live="polite">{copyStatus}</span>
         </Button>
       </div>
 
+      {/* Email form */}
       <form onSubmit={openGmail} className="px-7 pb-7">
         <div className="flex gap-2 border-b py-4 text-lg">
           <span className="text-foreground/80">To</span>
@@ -177,7 +183,7 @@ function ComposeEmail() {
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           required
-          className={`h-14 text-lg md:text-lg ${FIELD}`}
+          className="h-14 rounded-none border-0 border-b bg-transparent px-0 text-lg shadow-none focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent md:text-lg"
         />
 
         <Textarea
@@ -186,9 +192,10 @@ function ComposeEmail() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
-          className={`min-h-72 resize-none py-4 text-lg md:text-lg ${FIELD}`}
+          className="min-h-72 resize-none rounded-none border-0 border-b bg-transparent px-0 py-4 text-lg shadow-none focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent md:text-lg"
         />
 
+        {/* Form actions */}
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button
             type="submit"
@@ -223,10 +230,14 @@ function ComposeEmail() {
 }
 
 function Contacts() {
+  useEffect(() => {
+    document.title = "Contact | Zandro Delgado";
+  }, []);
+
   return (
     <section
       id="contact"
-      className="relative isolate flex min-h-svh scroll-mt-0 items-start overflow-x-clip px-4 pt-28 pb-20 sm:px-6"
+      className="relative isolate flex min-h-svh items-center overflow-x-clip px-4 pt-28 pb-10 sm:px-6"
     >
       {/* Background grid */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -240,22 +251,26 @@ function Contacts() {
         />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl">
+      {/* Main container */}
+      <div className="mx-auto w-full max-w-6xl">
         <Reveal from="left">
           <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
-            Contacts
+            Contact
           </GradientText>
         </Reveal>
+
         <GrowRule delay={250} />
 
-        <div className="mt-10 grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        {/* Contact information and email form */}
+        <div className="mt-10 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          {/* Left column */}
           <div>
             <Reveal from="left" delay={300}>
-              {/* The hidden text sets the size; WarpText draws on top of it */}
               <h3 className="relative -ml-[1em] inline-block whitespace-nowrap px-[1em] py-[0.5em] text-2xl font-semibold leading-tight text-foreground sm:text-4xl">
                 <span className="invisible" aria-hidden="true">
                   Let’s work together
                 </span>
+
                 <WarpText
                   text="Let’s work together"
                   fontSize="inherit"
@@ -273,12 +288,14 @@ function Contacts() {
                 />
               </h3>
             </Reveal>
+
             <Reveal from="left" delay={400}>
               <p className="mt-2 text-lg text-foreground/85 sm:text-xl">
                 I’m open to internship and OJT opportunities, as well as
                 suitable entry-level IT and software development roles.
               </p>
             </Reveal>
+
             <Reveal from="left" delay={500}>
               <p className="mt-5 text-lg text-foreground/85 sm:text-xl">
                 Have an opportunity, a project idea, or a question about my
@@ -286,6 +303,7 @@ function Contacts() {
               </p>
             </Reveal>
 
+            {/* Contact details */}
             <ul className="mt-10 space-y-5">
               {contactDetails.map(
                 ({ label, value, href, icon: Icon, external }, index) => (
@@ -312,6 +330,7 @@ function Contacts() {
                         >
                           <Icon className="size-5" />
                         </Button>
+
                         <div className="min-w-0 text-lg">
                           <p className="font-medium">{label}</p>
                           <p className="break-all text-foreground/80">
@@ -326,6 +345,7 @@ function Contacts() {
             </ul>
           </div>
 
+          {/* Right column */}
           <Reveal from="right" delay={400}>
             <ComposeEmail />
           </Reveal>

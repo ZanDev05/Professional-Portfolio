@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
@@ -16,9 +17,11 @@ const rotatingWords = [
 ];
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Projects", to: "/projects" },
+  // { label: "Experience", to: "/experience" },
+  { label: "Contact", to: "/contact" },
 ];
 
 const contacts = [
@@ -87,9 +90,9 @@ function Footer() {
 
         <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <a href="#home" aria-label="Back to the top">
+            <Link to="/" aria-label="Back home">
               <Logo className="size-12" />
-            </a>
+            </Link>
             <div>
               <p className="font-heading text-lg leading-tight font-bold">
                 Zandro Delgado
@@ -101,14 +104,14 @@ function Footer() {
           </div>
 
           <ul className="flex flex-wrap items-center gap-x-1 gap-y-1">
-            {links.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
+            {links.map(({ label, to }) => (
+              <li key={to}>
+                <Link
+                  to={to}
                   className="relative block px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

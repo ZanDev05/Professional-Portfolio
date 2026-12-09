@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { Download, Menu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/ui/Logo";
@@ -13,10 +14,11 @@ import {
 } from "@/components/ui/sheet";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  // { label: "Experience", href: "#experience" }, // uncomment when you add it
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Projects", to: "/projects" },
+  // { label: "Experience", to: "/experience" },
+  { label: "Contact", to: "/contact" },
 ];
 
 const RESUME_URL = "/resume/Zandro_Francis_Delgado_Resume.pdf";
@@ -234,31 +236,12 @@ function WarpTransition({ type }) {
 function Navbar() {
   const { theme, toggleTheme, transition } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-
-    links.forEach(({ href }) => {
-      const el = document.getElementById(href.slice(1));
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
   }, []);
 
   const ThemeIcon = theme === "dark" ? Sun : Moon;
@@ -277,36 +260,35 @@ function Navbar() {
         <nav
           className={`pointer-events-auto flex h-16 w-full items-center justify-between border py-2 pr-3 pl-4 backdrop-blur-xl transition-all duration-300 sm:pl-5 ${
             scrolled
-              ? "max-w-5xl border-border bg-background/75 shadow-2xl shadow-black/40"
+              ? "max-w-5xl border-border bg-background/75 shadow-2xl shadow-black/15 dark:shadow-black/40"
               : "max-w-7xl border-border/60 bg-background/40 shadow-none"
           }`}
         >
-          <a
-            href="#home"
+          <Link
+            to="/"
             className="flex items-center gap-3 text-lg font-bold tracking-tight"
           >
             <Logo className="size-10" />
             <span className="hidden sm:inline">Zandro Delgado</span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-1 md:flex">
-            {links.map(({ label, href }) => {
-              const isActive = active === href.slice(1);
-              return (
-                <li key={href}>
-                  <a
-                    href={href}
-                    className={`relative block px-4 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:origin-left after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 ${
+            {links.map(({ label, to }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    `relative block px-4 py-2.5 text-[1.05rem] font-medium transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:origin-left after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 ${
                       isActive
                         ? "text-foreground after:scale-x-100"
                         : "text-muted-foreground after:scale-x-0"
-                    }`}
-                  >
-                    {label}
-                  </a>
-                </li>
-              );
-            })}
+                    }`
+                  }
+                >
+                  {label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
 
           <div className="flex items-center gap-2">
@@ -340,19 +322,25 @@ function Navbar() {
                 <SheetHeader>
                   <SheetTitle>Menu</SheetTitle>
                   <SheetDescription className="sr-only">
-                    Navigate to a section of the portfolio
+                    Navigate to a page of the portfolio
                   </SheetDescription>
                 </SheetHeader>
 
                 <ul className="flex flex-col gap-1 px-4">
-                  {links.map(({ label, href }) => (
-                    <li key={href}>
+                  {links.map(({ label, to }) => (
+                    <li key={to}>
                       <SheetClose
                         nativeButton={false}
                         render={
-                          <a
-                            href={href}
-                            className="block px-4 py-2 text-base text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+                          <NavLink
+                            to={to}
+                            className={({ isActive }) =>
+                              `block px-4 py-2.5 text-lg transition-colors hover:bg-foreground/10 hover:text-foreground ${
+                                isActive
+                                  ? "text-foreground"
+                                  : "text-muted-foreground"
+                              }`
+                            }
                           />
                         }
                       >

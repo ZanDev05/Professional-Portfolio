@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Mail, MapPin, Terminal } from "lucide-react";
+import { Download, GraduationCap, Mail, MapPin, Terminal } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
-import SmoothCursor from "@/components/ui/SmoothCursor";
 import DotGrid from "@/components/ui/DotGrid";
 import SpecularButton from "@/components/ui/SpecularButton";
 import TechText from "@/components/ui/TechText";
@@ -28,18 +28,12 @@ const contacts = [
   },
 ];
 
-const roles = [
-  "Full-Stack Developer",
-  "Backend & REST API Design",
+const areas = [
+  "Full-Stack Web Application Development",
+  "Backend Development & REST API Design",
   "Database Design & Management",
-];
-
-const techStack = [
-  "React",
-  "Django REST",
-  "PostgreSQL",
-  "Supabase",
-  "Tailwind CSS",
+  "Responsive Web UI Development",
+  "Git & GitHub Version Control",
 ];
 
 const brackets = [
@@ -64,44 +58,6 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function useTypewriter(words) {
-  const reduceMotion = prefersReducedMotion();
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-
-    const word = words[index % words.length];
-    let delay = deleting ? 35 : 75;
-    let step;
-
-    if (!deleting && text === word) {
-      delay = 1800;
-      step = () => setDeleting(true);
-    } else if (deleting && text === "") {
-      delay = 350;
-      step = () => {
-        setDeleting(false);
-        setIndex((i) => i + 1);
-      };
-    } else {
-      step = () =>
-        setText(
-          deleting
-            ? word.slice(0, text.length - 1)
-            : word.slice(0, text.length + 1),
-        );
-    }
-
-    const id = setTimeout(step, delay);
-    return () => clearTimeout(id);
-  }, [text, deleting, index, reduceMotion, words]);
-
-  return reduceMotion ? words[0] : text;
-}
-
 const moveSpotlight = (e) => {
   const box = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
@@ -113,7 +69,9 @@ const resetSpotlight = (e) => {
 };
 
 function Hero() {
-  const role = useTypewriter(roles);
+  useEffect(() => {
+    document.title = "Home | Zandro Delgado";
+  }, []);
   const [wide] = useState(
     () => window.matchMedia("(min-width: 1024px)").matches,
   );
@@ -150,19 +108,30 @@ function Hero() {
       id="home"
       className="relative flex min-h-svh scroll-mt-24 items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6"
     >
-      <SmoothCursor />
-
       <DotGrid className="pointer-events-none absolute inset-0 h-full w-full" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-12">
         <div className="hero-scroll-text flex flex-col items-center text-center lg:items-start lg:text-left">
-          <p
-            className="reveal inline-flex items-center gap-2 border border-border bg-background/40 px-3.5 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur-sm"
+          {/* Location + availability */}
+          <div
+            className="reveal flex flex-wrap items-center justify-center gap-2 lg:justify-start"
             style={{ "--d": "0.05s" }}
           >
-            <MapPin className="size-3" />
-            Cebu City, Philippines
-          </p>
+            <p className="inline-flex items-center gap-2 border border-border bg-background/40 px-3.5 py-1.5 font-mono text-xs text-foreground/80 backdrop-blur-sm">
+              <MapPin className="size-3" />
+              Cebu City, Philippines
+            </p>
+            <p className="inline-flex items-center gap-2 border border-emerald-600/40 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-700 backdrop-blur-sm dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300">
+              <span className="relative flex size-2">
+                <span
+                  aria-hidden="true"
+                  className="absolute inline-flex size-full bg-emerald-500 opacity-75 motion-safe:animate-ping dark:bg-emerald-400"
+                />
+                <span className="relative inline-flex size-2 bg-emerald-500 dark:bg-emerald-400" />
+              </span>
+              Open to internships
+            </p>
+          </div>
 
           <h1
             className="reveal mt-2 h-32 w-full max-w-[30rem] lg:-ml-6"
@@ -189,34 +158,30 @@ function Hero() {
           />
 
           <p
-            className="reveal mt-6 flex min-h-8 items-center font-mono text-lg text-foreground sm:text-xl"
-            style={{ "--d": "0.5s" }}
-            aria-label={roles.join(", ")}
-          >
-            <span aria-hidden="true">{role}</span>
-            <span
-              aria-hidden="true"
-              className="type-cursor ml-1 inline-block h-5 w-2 bg-foreground"
-            />
-          </p>
-
-          <p
             className="reveal mx-auto mt-6 max-w-xl text-base text-foreground/85 sm:text-lg lg:mx-0"
             style={{ "--d": "0.6s" }}
           >
-            Building practical solutions through code, thoughtful
-            problem-solving, and continuous learning. Passionate about creating
-            reliable and meaningful software applications.
+            BSIT student who builds full-stack web apps end to end: PostgreSQL
+            database design, REST APIs with Django, and responsive React
+            interfaces. Looking for an internship where I can apply my skills
+            and learn from experienced professionals.
           </p>
 
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-            {techStack.map((tech, i) => (
+          {/* Areas of expertise */}
+          <p
+            className="reveal mt-7 font-mono text-xs font-semibold tracking-widest text-foreground/70 uppercase"
+            style={{ "--d": "0.65s" }}
+          >
+            Areas of Expertise
+          </p>
+          <ul className="mt-3 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            {areas.map((area, i) => (
               <li
-                key={tech}
-                className="reveal border border-border bg-secondary/50 px-3 py-1 font-mono text-xs text-secondary-foreground backdrop-blur-sm transition-colors duration-300 hover:border-hover-2 hover:bg-hover-1/25"
+                key={area}
+                className="reveal border border-[#6d5ce8]/50 bg-[#8b7cf6]/15 px-4 py-1.5 font-mono text-sm font-medium text-[#4b3bc4] backdrop-blur-sm transition-colors duration-300 hover:border-[#6d5ce8] hover:bg-[#8b7cf6]/30 dark:border-[#8b7cf6]/50 dark:text-[#d6d0ff] dark:hover:border-[#8b7cf6]"
                 style={{ "--d": `${0.7 + i * 0.08}s` }}
               >
-                {tech}
+                {area}
               </li>
             ))}
           </ul>
@@ -225,12 +190,15 @@ function Hero() {
             className="reveal mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
             style={{ "--d": "1.1s" }}
           >
-            <SpecularButton {...specularProps} href="#projects">
+            <SpecularButton {...specularProps} as={Link} to="/projects">
               View projects
             </SpecularButton>
             <SpecularButton {...specularProps} href={RESUME_URL} download>
               <Download className="size-4" />
               Download resume
+            </SpecularButton>
+            <SpecularButton {...specularProps} as={Link} to="/contact">
+              Get in touch
             </SpecularButton>
           </div>
 
@@ -276,7 +244,7 @@ function Hero() {
                 />
               ))}
 
-              <div className="relative border border-border bg-card/70 p-2 shadow-2xl shadow-black/40 backdrop-blur-md transition-colors duration-500 group-hover:border-foreground/60">
+              <div className="relative border border-border bg-card/70 p-2 shadow-2xl shadow-black/15 backdrop-blur-md transition-colors duration-500 group-hover:border-foreground/60 dark:shadow-black/40">
                 <div className="flex items-center gap-1.5 px-3 py-2.5">
                   <span className="size-2.5 bg-foreground/30" />
                   <span className="size-2.5 bg-foreground/30" />
@@ -292,7 +260,7 @@ function Hero() {
                   <img
                     src={profilePicture}
                     alt="Portrait of Zandro Delgado"
-                    className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="aspect-[4/5] w-full object-cover object-top brightness-95 transition-transform duration-700 group-hover:scale-105"
                   />
 
                   <div
@@ -306,13 +274,23 @@ function Hero() {
                     />
                   </div>
 
+                  {/* Blends the studio backdrop into the current theme */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_50%_42%,transparent_45%,var(--background)_100%)] opacity-90"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[#5b4bdb]/15 mix-blend-multiply"
+                  />
+
                   <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/95 via-background/60 to-transparent p-4 pt-16">
                     <p className="font-heading text-lg font-semibold">
                       Zandro Francis J. Delgado
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                      <MapPin className="size-3" />
-                      Cebu City, Philippines
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-foreground/80">
+                      <GraduationCap className="size-3.5" />
+                      BSIT Student
                     </p>
                   </div>
                 </div>

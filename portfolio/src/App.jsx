@@ -1,47 +1,25 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+import Layout from "@/components/layout/Layout";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
-import Experience from "@/components/sections/Experience";
 import Contacts from "@/components/sections/Contacts";
-import BackToTop from "@/components/layout/BackToTop";
-
-function SpaceBackground() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-    >
-      <div className="space-nebula" />
-
-      <div className="space-sky">
-        <div className="star-layer stars-dim" />
-        <div className="star-layer stars-twinkle-a" />
-        <div className="star-layer stars-twinkle-b" />
-        <div className="star-layer stars-bright" />
-      </div>
-    </div>
-  );
-}
+import Experience from "@/components/sections/Experience";
 
 function App() {
   return (
-    <div className="relative min-h-svh">
-      <SpaceBackground />
-      <Navbar />
-
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        {/* <Experience /> */}
-        <Contacts />
-      </main>
-
-      <Footer />
-      <BackToTop />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Hero />} />
+          <Route path="about" element={<About />} />
+          <Route path="projects" element={<Projects />} />
+          {/* <Route path="experience" element={<Experience />} /> */}
+          <Route path="contact" element={<Contacts />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

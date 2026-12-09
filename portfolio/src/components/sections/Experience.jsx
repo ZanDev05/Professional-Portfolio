@@ -6,15 +6,6 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const MOTION =
-  "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
-
-const HIDDEN = {
-  up: { below: "translate-y-10", above: "-translate-y-10" },
-  left: { below: "-translate-x-12", above: "-translate-x-12" },
-  right: { below: "translate-x-12", above: "translate-x-12" },
-};
-
 function useReveal(threshold = 0.2) {
   const ref = useRef(null);
   const [state, setState] = useState(() =>
@@ -47,10 +38,20 @@ function Reveal({ from = "up", delay = 0, className = "", children }) {
   return (
     <div
       ref={ref}
-      className={`${MOTION} ${
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown
           ? "translate-x-0 translate-y-0 opacity-100"
-          : `opacity-0 ${HIDDEN[from][state]}`
+          : `opacity-0 ${
+              from === "up"
+                ? state === "above"
+                  ? "-translate-y-10"
+                  : "translate-y-10"
+                : from === "left"
+                  ? "-translate-x-12"
+                  : from === "right"
+                    ? "translate-x-12"
+                    : ""
+            }`
       } ${className}`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
     >
@@ -67,7 +68,7 @@ function GrowRule({ delay = 0 }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground ${MOTION} ${
+      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown ? "scale-x-100" : "scale-x-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
@@ -76,20 +77,27 @@ function GrowRule({ delay = 0 }) {
 }
 
 function Experience() {
+  useEffect(() => {
+    document.title = "Experience | Zandro Delgado";
+  }, []);
+
   return (
     <section
       id="experience"
-      className="relative flex min-h-svh scroll-mt-0 items-start overflow-x-clip px-4 pt-28 pb-20 sm:px-6"
+      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-28 pb-10 sm:px-6"
     >
-      <div className="mx-auto w-full max-w-6xl">
-        <Reveal>
-          <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
-            Experience
-          </GradientText>
-        </Reveal>
-        <GrowRule delay={250} />
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div>
+          <Reveal>
+            <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
+              Experience
+            </GradientText>
+          </Reveal>
 
-        {/* Experience content will go here */}
+          <GrowRule delay={250} />
+
+          {/* Experience content will go here */}
+        </div>
       </div>
     </section>
   );
