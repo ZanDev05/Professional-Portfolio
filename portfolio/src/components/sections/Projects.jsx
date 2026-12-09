@@ -12,6 +12,7 @@ import {
   SiBlender,
   SiMysql,
   SiC,
+  SiJava,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import {
