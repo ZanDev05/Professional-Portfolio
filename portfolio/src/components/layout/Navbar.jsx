@@ -254,21 +254,21 @@ function Navbar() {
 
       <header
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 transition-all duration-300 sm:px-4 ${
-          scrolled ? "pt-3" : "pt-5"
+          scrolled ? "pt-2.5" : "pt-4"
         }`}
       >
         <nav
-          className={`pointer-events-auto flex h-16 w-full items-center justify-between border py-2 pr-3 pl-4 backdrop-blur-xl transition-all duration-300 sm:pl-5 ${
+          className={`pointer-events-auto flex h-14 w-full items-center justify-between border py-2 pr-2.5 pl-4 backdrop-blur-xl transition-all duration-300 sm:pl-5 ${
             scrolled
-              ? "max-w-5xl border-border bg-background/75 shadow-2xl shadow-black/15 dark:shadow-black/40"
-              : "max-w-7xl border-border/60 bg-background/40 shadow-none"
+              ? "max-w-4xl border-border bg-background/75 shadow-2xl shadow-black/15 dark:shadow-black/40"
+              : "max-w-6xl border-border/60 bg-background/40 shadow-none"
           }`}
         >
           <Link
             to="/"
-            className="flex items-center gap-3 text-lg font-bold tracking-tight"
+            className="flex items-center gap-2.5 text-base font-bold tracking-tight"
           >
-            <Logo className="size-10" />
+            <Logo className="size-9" />
             <span className="hidden sm:inline">Zandro Delgado</span>
           </Link>
 
@@ -278,7 +278,7 @@ function Navbar() {
                 <NavLink
                   to={to}
                   className={({ isActive }) =>
-                    `relative block px-4 py-2.5 text-[1.05rem] font-medium transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:origin-left after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 ${
+                    `relative block px-3.5 py-2 text-base font-medium transition-colors after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:origin-left after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 ${
                       isActive
                         ? "text-foreground after:scale-x-100"
                         : "text-muted-foreground after:scale-x-0"
@@ -294,15 +294,14 @@ function Navbar() {
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
-              size="icon-lg"
+              size="icon"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
-              <ThemeIcon className="size-[18px]" />
+              <ThemeIcon className="size-4" />
             </Button>
 
             <Button
-              size="lg"
               className="hidden sm:inline-flex"
               nativeButton={false}
               render={<a href={RESUME_URL} download />}
@@ -314,11 +313,11 @@ function Navbar() {
             <Sheet>
               <SheetTrigger
                 aria-label="Open menu"
-                className="inline-flex size-12 cursor-pointer items-center justify-center border border-border bg-background/40 text-foreground transition-colors hover:border-hover-2 hover:bg-foreground/10 md:hidden"
+                className="inline-flex size-10 cursor-pointer items-center justify-center border border-border bg-background/40 text-foreground transition-colors hover:border-hover-2 hover:bg-foreground/10 md:hidden"
               >
-                <Menu className="size-5" />
+                <Menu className="size-4.5" />
               </SheetTrigger>
-              <SheetContent side="right" className="w-72">
+              <SheetContent side="right" className="w-64">
                 <SheetHeader>
                   <SheetTitle>Menu</SheetTitle>
                   <SheetDescription className="sr-only">
@@ -335,7 +334,7 @@ function Navbar() {
                           <NavLink
                             to={to}
                             className={({ isActive }) =>
-                              `block px-4 py-2.5 text-lg transition-colors hover:bg-foreground/10 hover:text-foreground ${
+                              `block px-3.5 py-2 text-base transition-colors hover:bg-foreground/10 hover:text-foreground ${
                                 isActive
                                   ? "text-foreground"
                                   : "text-muted-foreground"
@@ -352,7 +351,6 @@ function Navbar() {
 
                 <div className="px-4 pt-4">
                   <Button
-                    size="lg"
                     className="w-full"
                     nativeButton={false}
                     render={<a href={RESUME_URL} download />}

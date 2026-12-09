@@ -68,7 +68,7 @@ function GrowRule({ delay = 0 }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`mt-3 block h-[3px] w-14 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown ? "scale-x-100" : "scale-x-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
@@ -84,12 +84,12 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-28 pb-10 sm:px-6"
+      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-24 pb-8 sm:px-6"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div>
           <Reveal>
-            <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
+            <GradientText className="text-4xl font-bold tracking-tight sm:text-5xl">
               Experience
             </GradientText>
           </Reveal>

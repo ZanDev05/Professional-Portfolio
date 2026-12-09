@@ -44,13 +44,13 @@ function Footer() {
   return (
     <footer className="relative border-t border-border bg-background/70 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-8 border-b border-border py-12 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-border py-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="font-mono text-[11px] text-muted-foreground">
               Open to internship and OJT opportunities
             </p>
 
-            <h2 className="mt-3 flex flex-wrap items-baseline gap-x-3 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
               <span>Let&apos;s build</span>
               <RotatingText
                 texts={rotatingWords}
@@ -63,12 +63,12 @@ function Footer() {
             </h2>
           </div>
 
-          <ul className="flex items-center gap-3">
+          <ul className="flex items-center gap-2.5">
             {contacts.map(({ label, href, icon: Icon, external }) => (
               <li key={label}>
                 <Button
                   variant="outline"
-                  size="icon-lg"
+                  size="icon"
                   aria-label={label}
                   title={label}
                   nativeButton={false}
@@ -81,23 +81,23 @@ function Footer() {
                     />
                   }
                 >
-                  <Icon className="size-5" />
+                  <Icon className="size-4.5" />
                 </Button>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3.5">
             <Link to="/" aria-label="Back home">
-              <Logo className="size-12" />
+              <Logo className="size-10" />
             </Link>
             <div>
-              <p className="font-heading text-lg leading-tight font-bold">
+              <p className="font-heading text-base leading-tight font-bold">
                 Zandro Delgado
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 Cebu City, Philippines
               </p>
             </div>
@@ -108,7 +108,7 @@ function Footer() {
               <li key={to}>
                 <Link
                   to={to}
-                  className="relative block px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+                  className="relative block px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-linear-to-r after:from-hover-1 after:via-hover-2 after:to-hover-3 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
                 >
                   {label}
                 </Link>
@@ -118,7 +118,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-border py-4 text-center font-mono text-xs text-muted-foreground">
+      <div className="border-t border-border py-3 text-center font-mono text-[11px] text-muted-foreground">
         © {new Date().getFullYear()} Zandro Francis J. Delgado. All rights
         reserved.
       </div>

@@ -203,7 +203,7 @@ function GrowRule({ delay = 0 }) {
     <span
       ref={ref}
       aria-hidden="true"
-      className={`mt-3 block h-[3px] w-16 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`mt-3 block h-[3px] w-14 origin-left bg-foreground transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown ? "scale-x-100" : "scale-x-0"
       }`}
       style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
@@ -219,7 +219,7 @@ function FlowLine({ delay = 0 }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="absolute top-[11px] -bottom-[31px] -left-[19px] w-px bg-border"
+      className="absolute top-[10px] -bottom-[27px] -left-[17px] w-px bg-border"
     >
       <span
         className={`block h-full w-full origin-top bg-[#5b4bdb] dark:bg-[#8b7cf6] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
@@ -233,35 +233,35 @@ function FlowLine({ delay = 0 }) {
 
 function TechStackPanel() {
   return (
-    <div className="flex h-full flex-col border border-border bg-card/60 p-4 backdrop-blur-sm sm:p-5">
-      <GradientText className="text-2xl font-bold tracking-tight">
+    <div className="flex h-full flex-col border border-border bg-card/60 p-3.5 backdrop-blur-sm sm:p-4">
+      <GradientText className="text-xl font-bold tracking-tight">
         My Current Tech Stack
       </GradientText>
 
-      <div className="mt-5 space-y-5 pl-6">
+      <div className="mt-4 space-y-4 pl-5">
         {stack.map(({ layer, tools }, i) => (
           <div key={layer} className="relative">
             <span
               aria-hidden="true"
-              className="absolute top-1.5 -left-6 z-10 size-2.5 border-2 border-[#5b4bdb] bg-background dark:border-[#8b7cf6]"
+              className="absolute top-1.5 -left-5 z-10 size-2 border-2 border-[#5b4bdb] bg-background dark:border-[#8b7cf6]"
             />
 
             {i < stack.length - 1 && <FlowLine delay={i * 150 + 400} />}
 
-            <h3 className="font-heading text-sm font-semibold text-foreground">
+            <h3 className="font-heading text-[13px] font-semibold text-foreground">
               {layer}
             </h3>
 
-            <ul className="mt-2 flex flex-wrap gap-1.5">
+            <ul className="mt-1.5 flex flex-wrap gap-1.5">
               {tools.map(({ name, icon: Icon, light, dark }) => (
                 <li
                   key={name}
                   style={{ "--brand-l": light, "--brand-d": dark }}
-                  className="group inline-flex items-center gap-1.5 border border-border bg-secondary/50 px-2 py-1.5 font-mono text-xs text-foreground transition-[transform,border-color,background-color] duration-300 ease-out [--brand:var(--brand-l)] hover:scale-105 hover:border-[color:var(--brand)] hover:bg-secondary motion-reduce:transition-none motion-reduce:hover:scale-100 dark:[--brand:var(--brand-d)]"
+                  className="group inline-flex items-center gap-1.5 border border-border bg-secondary/50 px-1.5 py-1 font-mono text-[11px] text-foreground transition-[transform,border-color,background-color] duration-300 ease-out [--brand:var(--brand-l)] hover:scale-105 hover:border-[color:var(--brand)] hover:bg-secondary motion-reduce:transition-none motion-reduce:hover:scale-100 dark:[--brand:var(--brand-d)]"
                 >
                   <Icon
                     aria-hidden="true"
-                    className="size-4 text-[color:var(--brand)]"
+                    className="size-3.5 text-[color:var(--brand)]"
                   />
                   {name}
                 </li>
@@ -295,17 +295,17 @@ function YearBar({ total, done, current }) {
 
 function EducationPanel() {
   return (
-    <div className="flex h-full flex-col border border-border bg-card/60 p-4 backdrop-blur-sm sm:p-5">
-      <GradientText className="text-2xl font-bold tracking-tight">
+    <div className="flex h-full flex-col border border-border bg-card/60 p-3.5 backdrop-blur-sm sm:p-4">
+      <GradientText className="text-xl font-bold tracking-tight">
         Education
       </GradientText>
 
-      <div className="mt-5 space-y-5 pl-6">
+      <div className="mt-4 space-y-4 pl-5">
         {education.map((item, i) => (
           <div key={item.school} className="relative">
             <span
               aria-hidden="true"
-              className={`absolute top-1.5 -left-6 z-10 size-2.5 border-2 border-[#5b4bdb] dark:border-[#8b7cf6] ${
+              className={`absolute top-1.5 -left-5 z-10 size-2 border-2 border-[#5b4bdb] dark:border-[#8b7cf6] ${
                 item.current
                   ? "bg-[#5b4bdb] dark:bg-[#8b7cf6]"
                   : "bg-background"
@@ -314,14 +314,16 @@ function EducationPanel() {
 
             {i < education.length - 1 && <FlowLine delay={500} />}
 
-            <h3 className="font-heading text-base leading-snug font-semibold text-foreground">
+            <h3 className="font-heading text-sm leading-snug font-semibold text-foreground">
               {item.school}
             </h3>
 
-            <p className="mt-1 text-sm text-foreground/80">{item.program}</p>
+            <p className="mt-1 text-[13px] text-foreground/80">
+              {item.program}
+            </p>
 
-            <div className="mt-2.5 flex items-center gap-3">
-              <div className="w-20 shrink-0">
+            <div className="mt-2 flex items-center gap-2.5">
+              <div className="w-16 shrink-0">
                 <YearBar
                   total={item.years}
                   done={item.done}
@@ -329,13 +331,13 @@ function EducationPanel() {
                 />
               </div>
 
-              <span className="font-mono text-xs text-foreground/70">
+              <span className="font-mono text-[11px] text-foreground/70">
                 {item.label}
               </span>
             </div>
 
             {item.expected && (
-              <p className="mt-1.5 font-mono text-xs text-foreground">
+              <p className="mt-1.5 font-mono text-[11px] text-foreground">
                 {item.expected}
               </p>
             )}
@@ -391,27 +393,27 @@ function About() {
   const lanyardProps = {
     frontImage: profilePicture,
     backImage: Logo,
-    size: 0.5,
+    size: 0.45,
   };
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-28 pb-10 sm:px-6"
+      className="relative flex min-h-svh items-center overflow-x-clip px-4 pt-24 pb-8 sm:px-6"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         {/* About */}
         <div className="lg:col-start-1 lg:row-start-1">
           <Reveal>
-            <GradientText className="text-5xl font-bold tracking-tight sm:text-6xl">
+            <GradientText className="text-4xl font-bold tracking-tight sm:text-5xl">
               About Me
             </GradientText>
           </Reveal>
 
           <GrowRule delay={250} />
 
-          <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
+          <div className="mt-4 max-w-xl space-y-3 text-base leading-relaxed text-foreground/85">
             <Reveal delay={100}>
               <p>
                 I’m Zandro Francis J. Delgado, a fourth-year{" "}
@@ -438,7 +440,7 @@ function About() {
         {/* Lanyard column */}
         <div
           ref={lanyard.ref}
-          className="relative h-[520px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[30rem] lg:self-center"
+          className="relative h-[460px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[26rem] lg:self-center"
         >
           {!isLg && lanyardSeen && (
             <div
@@ -459,7 +461,7 @@ function About() {
         </div>
 
         {/* Tech stack + education, side by side */}
-        <div className="grid gap-4 md:grid-cols-[1.15fr_1fr] lg:col-start-1 lg:row-start-2 lg:grid-cols-1 xl:grid-cols-[1.15fr_1fr]">
+        <div className="grid gap-3.5 md:grid-cols-[1.15fr_1fr] lg:col-start-1 lg:row-start-2 lg:grid-cols-1 xl:grid-cols-[1.15fr_1fr]">
           <Reveal delay={150} className="h-full">
             <TechStackPanel />
           </Reveal>

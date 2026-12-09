@@ -45,7 +45,7 @@ const brackets = [
 
 const specularProps = {
   as: "a",
-  size: "md",
+  size: "sm",
   radius: 0,
   textColor: "var(--foreground)",
   tint: "var(--foreground)",
@@ -106,47 +106,47 @@ function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-svh scroll-mt-24 items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6"
+      className="relative flex min-h-svh scroll-mt-24 items-center overflow-hidden px-4 pt-24 pb-16 sm:px-6"
     >
       <DotGrid className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10">
         <div className="hero-scroll-text flex flex-col items-center text-center lg:items-start lg:text-left">
           {/* Location + availability */}
           <div
             className="reveal flex flex-wrap items-center justify-center gap-2 lg:justify-start"
             style={{ "--d": "0.05s" }}
           >
-            <p className="inline-flex items-center gap-2 border border-border bg-background/40 px-3.5 py-1.5 font-mono text-xs text-foreground/80 backdrop-blur-sm">
-              <MapPin className="size-3" />
+            <p className="inline-flex items-center gap-1.5 border border-border bg-background/40 px-3 py-1 font-mono text-[11px] text-foreground/80 backdrop-blur-sm">
+              <MapPin className="size-2.5" />
               Cebu City, Philippines
             </p>
-            <p className="inline-flex items-center gap-2 border border-emerald-600/40 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-700 backdrop-blur-sm dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300">
-              <span className="relative flex size-2">
+            <p className="inline-flex items-center gap-1.5 border border-emerald-600/40 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-700 backdrop-blur-sm dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300">
+              <span className="relative flex size-1.5">
                 <span
                   aria-hidden="true"
                   className="absolute inline-flex size-full bg-emerald-500 opacity-75 motion-safe:animate-ping dark:bg-emerald-400"
                 />
-                <span className="relative inline-flex size-2 bg-emerald-500 dark:bg-emerald-400" />
+                <span className="relative inline-flex size-1.5 bg-emerald-500 dark:bg-emerald-400" />
               </span>
               Open to internships
             </p>
           </div>
 
           <h1
-            className="reveal mt-2 h-32 w-full max-w-[30rem] lg:-ml-6"
+            className="reveal mt-2 h-28 w-full max-w-[26rem] lg:-ml-5"
             style={{ "--d": "0.2s" }}
           >
             <TechText
               text={NAME}
               fontFamily='"Space Grotesk Variable"'
               fontWeight="italic 700"
-              fontSize={64}
+              fontSize={56}
               letterSpacing={-0.03}
               color="currentColor"
               accentColor="#8b7cf6"
               align={wide ? "left" : "center"}
-              reach={90}
+              reach={80}
               specks={8}
               className="text-foreground"
             />
@@ -154,11 +154,11 @@ function Hero() {
 
           <span
             aria-hidden="true"
-            className="rule-grow block h-[3px] w-28 bg-foreground"
+            className="rule-grow block h-[3px] w-24 bg-foreground"
           />
 
           <p
-            className="reveal mx-auto mt-6 max-w-xl text-base text-foreground/85 sm:text-lg lg:mx-0"
+            className="reveal mx-auto mt-5 max-w-lg text-sm text-foreground/85 sm:text-base lg:mx-0"
             style={{ "--d": "0.6s" }}
           >
             BSIT student who builds full-stack web apps end to end: PostgreSQL
@@ -169,16 +169,16 @@ function Hero() {
 
           {/* Areas of expertise */}
           <p
-            className="reveal mt-7 font-mono text-xs font-semibold tracking-widest text-foreground/70 uppercase"
+            className="reveal mt-6 font-mono text-[11px] font-semibold tracking-widest text-foreground/70 uppercase"
             style={{ "--d": "0.65s" }}
           >
             Areas of Expertise
           </p>
-          <ul className="mt-3 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+          <ul className="mt-2.5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             {areas.map((area, i) => (
               <li
                 key={area}
-                className="reveal border border-[#6d5ce8]/50 bg-[#8b7cf6]/15 px-4 py-1.5 font-mono text-sm font-medium text-[#4b3bc4] backdrop-blur-sm transition-colors duration-300 hover:border-[#6d5ce8] hover:bg-[#8b7cf6]/30 dark:border-[#8b7cf6]/50 dark:text-[#d6d0ff] dark:hover:border-[#8b7cf6]"
+                className="reveal border border-[#6d5ce8]/50 bg-[#8b7cf6]/15 px-3.5 py-1 font-mono text-xs font-medium text-[#4b3bc4] backdrop-blur-sm transition-colors duration-300 hover:border-[#6d5ce8] hover:bg-[#8b7cf6]/30 dark:border-[#8b7cf6]/50 dark:text-[#d6d0ff] dark:hover:border-[#8b7cf6]"
                 style={{ "--d": `${0.7 + i * 0.08}s` }}
               >
                 {area}
@@ -187,14 +187,14 @@ function Hero() {
           </ul>
 
           <div
-            className="reveal mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            className="reveal mt-7 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
             style={{ "--d": "1.1s" }}
           >
             <SpecularButton {...specularProps} as={Link} to="/projects">
               View projects
             </SpecularButton>
             <SpecularButton {...specularProps} href={RESUME_URL} download>
-              <Download className="size-4" />
+              <Download className="size-3.5" />
               Download resume
             </SpecularButton>
             <SpecularButton {...specularProps} as={Link} to="/contact">
@@ -203,7 +203,7 @@ function Hero() {
           </div>
 
           <ul
-            className="reveal mt-5 flex items-center justify-center gap-3 lg:justify-start"
+            className="reveal mt-4 flex items-center justify-center gap-2.5 lg:justify-start"
             style={{ "--d": "1.25s" }}
           >
             {contacts.map(({ label, href, icon: Icon, external }) => (
@@ -215,9 +215,9 @@ function Hero() {
                   {...(external
                     ? { target: "_blank", rel: "noreferrer noopener" }
                     : {})}
-                  className="btn-outline inline-flex size-11 items-center justify-center border bg-background/40 backdrop-blur-sm"
+                  className="btn-outline inline-flex size-10 items-center justify-center border bg-background/40 backdrop-blur-sm"
                 >
-                  <Icon className="size-5" />
+                  <Icon className="size-4.5" />
                 </a>
               </li>
             ))}
@@ -229,7 +229,7 @@ function Hero() {
           style={{ "--d": "0.35s" }}
         >
           <div className="hero-scroll-photo flex w-full justify-center">
-            <div className="group float-slow relative w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-[30rem]">
+            <div className="group float-slow relative w-full max-w-[16rem] sm:max-w-[22rem] lg:max-w-[26rem]">
               <div
                 aria-hidden="true"
                 className="absolute -inset-4 bg-linear-to-br from-foreground/25 via-foreground/10 to-transparent opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
@@ -239,17 +239,17 @@ function Hero() {
                 <span
                   key={pos}
                   aria-hidden="true"
-                  className={`bracket pointer-events-none absolute z-20 size-7 border-foreground/80 transition-all duration-500 group-hover:size-10 group-hover:border-foreground ${pos}`}
+                  className={`bracket pointer-events-none absolute z-20 size-6 border-foreground/80 transition-all duration-500 group-hover:size-8 group-hover:border-foreground ${pos}`}
                   style={{ "--d": `${0.9 + i * 0.1}s` }}
                 />
               ))}
 
               <div className="relative border border-border bg-card/70 p-2 shadow-2xl shadow-black/15 backdrop-blur-md transition-colors duration-500 group-hover:border-foreground/60 dark:shadow-black/40">
-                <div className="flex items-center gap-1.5 px-3 py-2.5">
-                  <span className="size-2.5 bg-foreground/30" />
-                  <span className="size-2.5 bg-foreground/30" />
-                  <span className="size-2.5 bg-foreground/30" />
-                  <Terminal className="ml-auto size-3.5 text-muted-foreground" />
+                <div className="flex items-center gap-1.5 px-2.5 py-2">
+                  <span className="size-2 bg-foreground/30" />
+                  <span className="size-2 bg-foreground/30" />
+                  <span className="size-2 bg-foreground/30" />
+                  <Terminal className="ml-auto size-3 text-muted-foreground" />
                 </div>
 
                 <div
@@ -284,12 +284,12 @@ function Hero() {
                     className="pointer-events-none absolute inset-0 bg-[#5b4bdb]/15 mix-blend-multiply"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/95 via-background/60 to-transparent p-4 pt-16">
-                    <p className="font-heading text-lg font-semibold">
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/95 via-background/60 to-transparent p-3.5 pt-14">
+                    <p className="font-heading text-base font-semibold">
                       Zandro Francis J. Delgado
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-foreground/80">
-                      <GraduationCap className="size-3.5" />
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-foreground/80">
+                      <GraduationCap className="size-3" />
                       BSIT Student
                     </p>
                   </div>
