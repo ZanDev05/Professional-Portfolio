@@ -7,6 +7,7 @@ import {
   SiSupabase,
   SiUnity,
   SiVercel,
+  SiNetlify,
   SiRender,
   SiBlender,
   SiMysql,
@@ -14,6 +15,7 @@ import {
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import {
+  Check,
   ExternalLink,
   Globe,
   X,
@@ -62,11 +64,21 @@ const loadShots = (modules, captions = {}) =>
     });
 
 const hiveCaptions = {
-  "01-image.png": "Landing page with the HIVe game entry point",
+  "01-landing.png": "Landing page with the HIVe game entry point",
+  "02-community.png":
+    "Community page with aggregated HIV cases within region 7",
+  "03-playgame.png": "Gameplay page on where to get the game and play it",
+  "04-knowledgehub.png":
+    "Knowledge hub with educational resources and information about HIV",
+  "05-login.png": "Login page for HIVe community users",
 };
 
 const safeSpaceCaptions = {
-  "01-image.png": "Login page for students and guidance staff",
+  "01-landing.png":
+    "SafeSpace landing page with appointment scheduling and evaluation",
+  "02-appointment.png": "Appointment scheduling page for students",
+  "03-evaluation.png": "Evaluation page for students after their appointment",
+  "04-login.png": "Login page for students",
 };
 
 const hiveImages = loadShots(
@@ -194,6 +206,12 @@ const TECH = {
     dark: "#F5792A",
   },
   vercel: { name: "Vercel", icon: SiVercel, light: "#000000", dark: "#FFFFFF" },
+  netlify: {
+    name: "Netlify",
+    icon: SiNetlify,
+    light: "#000000",
+    dark: "#FFFFFF",
+  },
   render: { name: "Render", icon: SiRender, light: "#1A1A1A", dark: "#FFFFFF" },
   python: { name: "Python", icon: SiPython, light: "#3776AB", dark: "#6BA6DB" },
   java: { name: "Java", icon: FaJava, light: "#C26E00", dark: "#F89820" },
@@ -207,7 +225,7 @@ const projects = [
     subtitle:
       "A gamified HIV education platform with AI-driven behavioral risk assessment and public health decision support in the Philippines",
     tag: "Capstone Project",
-    date: "April 2026 – Present",
+    date: "November 2026",
     url: "https://hivechainofchoices.app/",
     images: hiveImages,
     stack: [
@@ -223,9 +241,10 @@ const projects = [
     description:
       "HIVe is a capstone project that combines a React frontend, a Django backend, PostgreSQL through Supabase, and a Unity-based 3D educational game. It uses an Ordinal Logistic Regression model to analyze aggregated player decision-making patterns and classify behavioral risk levels, supporting public health decision-making in the Philippines.",
     contributions: [
-      "Developing a gamified HIV education platform using React.js, Django, PostgreSQL/Supabase, and Unity.",
       "Implementing backend APIs, database structures, authentication, authorization, and data workflows.",
-      "Developing an Ordinal Logistic Regression workflow to classify behavioral risk levels from aggregated player decisions.",
+      "Organizing game sessions for players to take part in the HIV education game.",
+      "Developing the game logic in Unity, including scenarios, player decisions, and progression.",
+      "Creating 3D assets in Blender for use in the Unity game.",
     ],
   },
   {
@@ -233,15 +252,15 @@ const projects = [
     subtitle: "Digital assistant for the Guidance Evening Office",
     tag: "Academic Project",
     date: "December 2025",
-    url: "https://your-safespace-website.vercel.app",
+    url: "https://safespaceguidance.netlify.app/",
     images: safeSpaceImages,
-    stack: [TECH.django, TECH.react, TECH.supabase, TECH.vercel, TECH.render],
+    stack: [TECH.django, TECH.react, TECH.supabase, TECH.netlify, TECH.render],
     description:
       "SafeSpace is a web-based digital assistant for the Guidance Evening Office that streamlines appointment scheduling and evaluation.",
     contributions: [
       "Developed the web application using Django, React.js, and Supabase.",
       "Implemented authentication, authorization, and database structures for secure data management.",
-      "Deployed the frontend on Vercel and the backend on Render.",
+      "Deployed the frontend on Netlify and the backend on Render.",
     ],
   },
   {
@@ -250,6 +269,11 @@ const projects = [
     tag: "Academic Project",
     date: "June 2025",
     stack: [TECH.python, TECH.postgresql],
+    features: [
+      "Stock monitoring and inventory tracking",
+      "Inventory forecasting for purchasing",
+      "Cost allocation and expense tracking",
+    ],
     description:
       "GRAMARSYNC is a Python application that digitizes inventory management and business records for L E Gramar, with inventory and expense tracking in one system.",
     contributions: [
@@ -264,6 +288,11 @@ const projects = [
     tag: "Academic Project",
     date: "May 2024",
     stack: [TECH.java, TECH.mysql],
+    features: [
+      "Book inventory and stock levels",
+      "Sales and product records",
+      "Add, edit, and delete book entries",
+    ],
     description:
       "A Java application for managing book inventory, stock levels, sales, and product records.",
     contributions: [
@@ -278,6 +307,11 @@ const projects = [
     tag: "Academic Project",
     date: "November 2023",
     stack: [TECH.c],
+    features: [
+      "Fares by passenger type",
+      "Distance-based rate computation",
+      "Menu-driven navigation",
+    ],
     description:
       "A C application that calculates jeepney fares based on passenger type, distance, and fare rates.",
     contributions: [
@@ -307,23 +341,50 @@ function VisitButton({ url, title, className = "" }) {
   if (!url) return null;
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Button
+      type="button"
+      variant="outline"
+      onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
       aria-label={`Visit the ${title} website (opens in a new tab)`}
-      className={`inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius)] border border-border bg-background px-3.5 text-[13px] font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring ${className}`}
+      className={`shrink-0 flex-row gap-1.5 whitespace-nowrap text-[13px] ${className}`}
     >
       <Globe className="size-3.5 shrink-0" aria-hidden="true" />
       <span>Visit Website</span>
-    </a>
+    </Button>
+  );
+}
+
+function FeaturePanel({ project }) {
+  if (!project.features?.length) return null;
+
+  return (
+    <div className="flex aspect-[2/1] w-full flex-col justify-center gap-2 overflow-hidden rounded-lg border border-border bg-muted/40 px-4 py-3">
+      <p className="text-[13px] font-semibold text-muted-foreground">
+        Key features
+      </p>
+
+      <ul className="space-y-2">
+        {project.features.map((feature) => (
+          <li
+            key={feature}
+            className="flex items-start gap-2 text-sm leading-snug text-foreground"
+          >
+            <Check
+              className="mt-0.5 size-4 shrink-0 text-primary"
+              aria-hidden="true"
+            />
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 function ProjectPreview({ project, onView }) {
   const image = project.images?.[0];
 
-  if (!image) return null;
+  if (!image) return <FeaturePanel project={project} />;
 
   return (
     <button
@@ -332,7 +393,6 @@ function ProjectPreview({ project, onView }) {
       aria-label={`View ${project.title} project images`}
       className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-muted text-left outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring"
     >
-      {/* Changed from aspect-[16/9] to aspect-[2/1] for a slightly smaller image */}
       <div className="aspect-[2/1] w-full overflow-hidden">
         <img
           src={image.src}
@@ -404,7 +464,7 @@ function ProjectCard({ project, index, onView, onDetails }) {
         </CardHeader>
 
         <CardContent className="flex flex-1 flex-col gap-4">
-          {/* Only projects with images show a preview */}
+          {/* Screenshot preview, or a key features panel of the same size */}
           <ProjectPreview project={project} onView={onView} />
 
           <TechList stack={project.stack} />
